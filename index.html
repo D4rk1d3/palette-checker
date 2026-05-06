@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContrastGrid</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">◑</span>
+        <span class="logo-text">Contrast<strong>Grid</strong></span>
+      </div>
+      <p class="tagline">Verifica il contrasto dell'intera palette — senza pubblicità, senza registrazione</p>
+    </div>
+  </header>
+
+  <main>
+    <section class="guide-section">
+      <div class="guide-inner">
+        <div class="guide-intro">
+          <h1 class="guide-title">Il testo è leggibile su tutti i tuoi colori?</h1>
+          <p class="guide-desc">
+            Quando metti del testo su uno sfondo colorato, la leggibilità dipende dal
+            <strong>contrasto</strong> tra i due colori. Un testo grigio chiaro su sfondo
+            bianco, ad esempio, è quasi illeggibile — non solo per chi ha problemi visivi,
+            ma spesso anche per tutti gli altri.
+          </p>
+          <p class="guide-desc" style="margin-top: 10px;">
+            ContrastGrid analizza ogni combinazione della tua palette e ti dice subito
+            quali coppie sono sicure da usare — per i testi, le icone e gli elementi
+            dell'interfaccia.
+          </p>
+        </div>
+        <div class="guide-steps">
+          <div class="guide-step">
+            <span class="step-num">1</span>
+            <div>
+              <strong>Inserisci i tuoi colori</strong>
+              <p>Aggiungi i codici esadecimali della tua palette oppure usa il selettore colore. Puoi anche importare
+                una lista intera in un colpo solo.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">2</span>
+            <div>
+              <strong>Leggi la griglia</strong>
+              <p>Ogni cella mostra un colore usato come testo su uno sfondo. Il numero indica il rapporto di contrasto:
+                più è alto, più è leggibile.</p>
+            </div>
+          </div>
+          <div class="guide-step">
+            <span class="step-num">3</span>
+            <div>
+              <strong>Scegli le combinazioni sicure</strong>
+              <p>
+                Usa le celle <span class="inline-badge badge-aaa">AAA</span> e <span
+                  class="inline-badge badge-aa">AA</span> per il testo normale,
+                <span class="inline-badge badge-aa-large">AA Large</span> per titoli grandi o in grassetto,
+                ed evita le celle <span class="inline-badge badge-fail">Fail</span> per qualsiasi testo.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="palette-section">
+      <div class="section-label">La tua palette</div>
+      <div class="palette-controls">
+        <div id="color-list" class="color-list"></div>
+        <button class="btn-add" id="btn-add-color" aria-label="Aggiungi colore">
+          <span class="btn-add-icon">+</span>
+          <span>Aggiungi colore</span>
+        </button>
+      </div>
+      <div class="palette-actions">
+        <button class="btn-secondary" id="btn-import">Importa dalla lista</button>
+        <button class="btn-secondary" id="btn-example">Carica esempio</button>
+        <button class="btn-secondary" id="btn-clear">Cancella tutto</button>
+      </div>
+    </section>
+
+    <section class="legend-section">
+      <div class="legend">
+        <span class="badge badge-aaa">AAA</span><span class="legend-label">≥ 7:1 — Ottimo</span>
+        <span class="badge badge-aa">AA</span><span class="legend-label">≥ 4.5:1 — Testo normale</span>
+        <span class="badge badge-aa-large">AA Large</span><span class="legend-label">≥ 3:1 — Testo grande / UI</span>
+        <span class="badge badge-fail">Fail</span><span class="legend-label">
+          < 3:1 — Non accessibile</span>
+      </div>
+    </section>
+
+    <section class="grid-section">
+      <div class="grid-header">
+        <div class="section-label">Griglia contrasto</div>
+        <div class="grid-meta" id="grid-meta"></div>
+      </div>
+      <div class="grid-scroll">
+        <table id="contrast-grid" class="contrast-grid">
+          <thead id="grid-thead"></thead>
+          <tbody id="grid-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- Import modal -->
+  <div class="modal-overlay" id="modal-import" hidden>
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Importa colori</span>
+        <button class="modal-close" id="modal-close" aria-label="Chiudi">✕</button>
+      </div>
+      <p class="modal-desc">Incolla i codici esadecimali separati da spazi, virgole o a capo.</p>
+      <textarea id="import-input" class="import-textarea"
+        placeholder="#1a1a2e, #16213e, #0f3460, #e94560, #ffffff"></textarea>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="modal-cancel">Annulla</button>
+        <button class="btn-primary" id="modal-confirm">Importa</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+
+</html>
